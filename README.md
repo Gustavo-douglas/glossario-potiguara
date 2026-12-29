@@ -31,7 +31,11 @@ construindo uma ferramenta para a minha comunidade.
 - **Busca português → Tupi**: digite "sol", receba KUARASY.
 - **Busca Tupi → português**: digite "eíra", receba "abelha, mel"
   (todos os significados da palavra).
-- **Lista por categoria**: natureza, pessoas, comida, objetos, corpo.
+- **Lista por categoria**: natureza, pessoas, comida, objetos, corpo,
+  expressões e números.
+- **Cadastro de palavra nova**: pelo próprio programa, com fonte
+  registrada e trava contra duplicado.
+- **Lista completa**: todas as palavras em ordem alfabética.
 - **Palavra do dia**: uma palavra nova a cada dia, a mesma para todo
   mundo que abrir no mesmo dia.
 - **Quiz**: o programa sorteia uma palavra e confere a sua resposta.
@@ -43,8 +47,9 @@ encontra NHY'Ã, "pessoa" lista a categoria pessoas.
 ## Como as palavras entram
 
 As palavras moram no arquivo `palavras.csv`, com tradução, categoria
-e **fonte registrada**. As 22 palavras iniciais foram confirmadas
-com a comunidade.
+e **fonte registrada**. A base começou com 22 palavras confirmadas com a comunidade e
+cresceu com expressões do dia a dia e numerais do livro *Tupi
+Potiguara Kuapa*, validados com a comunidade — hoje são 70 palavras.
 
 Regras do projeto:
 
@@ -54,8 +59,8 @@ Regras do projeto:
 - Conhecimento da comunidade só é publicado com permissão de quem
   o detém.
 
-Cadastrar palavra nova é editar uma linha do CSV, sem tocar no
-programa.
+Cadastrar palavra nova pode ser pelo menu do programa (opção 6)
+ou editando uma linha do CSV, sem tocar no código.
 
 ## Como rodar
 
@@ -66,7 +71,8 @@ python glossario.py
 ```
 
 O menu pergunta o que você quer fazer: buscar nos dois sentidos,
-listar uma categoria, ver a palavra do dia ou jogar o quiz.
+listar uma categoria, ver a palavra do dia, jogar o quiz, cadastrar
+palavra nova ou listar todas. O menu repete até você sair (0).
 
 ## Tecnologias e conceitos
 
@@ -76,8 +82,8 @@ listas, `csv.DictReader`, `unicodedata` para busca sem acento,
 
 ## Próximos passos
 
-- Mais palavras: saudações, números, família, verbos e frases de
-  exemplo, validadas com a comunidade.
+- Mais palavras em levas validadas com a comunidade: família,
+  verbos, corpo e saúde, tempo e cores, escola e tecnologia.
 - Banco de dados SQL no lugar do CSV.
 - Página simples para celular.
 - Áudio de pronúncia gravado com quem fala a língua.

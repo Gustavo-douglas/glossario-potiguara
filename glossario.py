@@ -57,6 +57,32 @@ def palavra_do_dia():
     return f"{tupi} - {buscar_tupi(tupi)}"
 
 
+def cadastrar():
+    tupi = input("Palavra em Tupi: ").strip().upper()
+    if tupi in categorias:
+        return f"{tupi} já está cadastrada."
+    portugues = input("Significado(s) em português, separados por vírgula: ").strip().lower()
+    categoria = input("Categoria: ").strip().lower()
+    fonte = input("Fonte (quem confirmou / onde está registrado): ").strip()
+
+    with open("palavras.csv", "a", encoding="utf-8", newline="") as arquivo:
+        escritor = csv.writer(arquivo)
+        escritor.writerow([tupi, portugues, categoria, "", fonte])
+
+    categorias[tupi] = categoria
+    for significado in portugues.split(","):
+        glossario[significado.strip()] = tupi
+
+    return f"{tupi} cadastrada com sucesso."
+
+
+def listar_todas():
+    linhas = []
+    for tupi in sorted(categorias):
+        linhas.append(f"{tupi} - {buscar_tupi(tupi)} ({categorias[tupi]})")
+    return "\n".join(linhas)
+
+
 def quiz():
     tupi = random.choice(list(categorias.keys()))
     significados = [pt for pt, tp in glossario.items() if tp == tupi]
@@ -68,22 +94,30 @@ def quiz():
     return f"Não foi dessa vez. {tupi} significa {', '.join(significados)}."
 
 
-direcao = input(
-    "Português para Tupi (1), Tupi para português (2), listar categoria (3), "
-    "palavra do dia (4) ou quiz (5)? "
-)
+while True:
+    direcao = input(
+        "\nPortuguês para Tupi (1), Tupi para português (2), listar categoria (3), "
+        "palavra do dia (4), quiz (5), cadastrar palavra (6), listar todas (7) ou sair (0)? "
+    )
 
-if direcao == "4":
-    print(palavra_do_dia())
-elif direcao == "5":
-    print(quiz())
-elif direcao in ("1", "2", "3"):
-    palavra = input("Digite a palavra ou a categoria: ")
-    if direcao == "1":
-        print(buscar(palavra))
-    elif direcao == "2":
-        print(buscar_tupi(palavra))
+    if direcao == "0":
+        print("Até logo!")
+        break
+    elif direcao == "4":
+        print(palavra_do_dia())
+    elif direcao == "5":
+        print(quiz())
+    elif direcao == "6":
+        print(cadastrar())
+    elif direcao == "7":
+        print(listar_todas())
+    elif direcao in ("1", "2", "3"):
+        palavra = input("Digite a palavra ou a categoria: ")
+        if direcao == "1":
+            print(buscar(palavra))
+        elif direcao == "2":
+            print(buscar_tupi(palavra))
+        else:
+            print(listar_categoria(palavra))
     else:
-        print(listar_categoria(palavra))
-else:
-    print("Opção inválida. Digite 1, 2, 3, 4 ou 5.")
+        print("Opção inválida. Digite 0, 1, 2, 3, 4, 5, 6 ou 7.")
