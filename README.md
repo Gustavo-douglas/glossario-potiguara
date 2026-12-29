@@ -10,7 +10,7 @@ a estudar a língua Tupi Potiguara fora da sala de aula.
 ## Por que este projeto existe
 
 Eu sou indígena Potiguara, ex-aluno da Escola Pedro Poti, em Baía
-da Traição-PB, onde me formei em 2013, e hoje sou estudante de
+da Traição-PB, onde me formei, e hoje sou estudante de
 Análise e Desenvolvimento de Sistemas. Entendo pouco de Tupi e
 estou aprendendo.
 
