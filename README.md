@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="logo.png" alt="Logo GD — grafismo de colmeia Potiguara com símbolo de código" width="320">
+</p>
+
 # Glossário Potiguara
 
 Um glossário digital Tupi ⇄ Português, feito em Python, para ajudar
