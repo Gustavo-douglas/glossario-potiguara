@@ -4,35 +4,56 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Glossário Potiguara</title>
+  <meta name="description" content="Glossário Tupi ⇄ Português feito para a comunidade Potiguara.">
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="logo.png">
+  <link rel="icon" href="imagens/cocar.png">
+  <meta name="theme-color" content="#26150b">
+  <link rel="manifest" href="manifest.json">
 </head>
 <body>
-  <header>
+  <header class="hero">
+    <img id="cocar" src="imagens/cocar.png" alt="Cocar Potiguara">
     <h1>Glossário Potiguara</h1>
-    <p>Tupi ⇄ Português</p>
+    <p class="subtitulo">TUPI ⇄ PORTUGUÊS</p>
+    <p class="frase">Construindo o futuro sem esquecer a raiz</p>
   </header>
 
   <main>
     <section id="palavra-do-dia">
-      <h2>Palavra do dia</h2>
-      <p id="palavra-dia-texto">Carregando...</p>
+      <span class="selo">★ PALAVRA DO DIA</span>
+      <p id="palavra-dia-tupi">Carregando...</p>
+      <p id="palavra-dia-info"></p>
     </section>
 
+    <nav id="direcao" aria-label="Direção da busca">
+      <button id="aba-pt-tupi" class="aba ativa">Português → Tupi</button>
+      <button id="aba-tupi-pt" class="aba">Tupi → Português</button>
+    </nav>
+
     <section id="busca">
-      <input type="text" id="campo-busca" placeholder="Digite a palavra...">
-      <button id="botao-direcao">Português → Tupi</button>
+      <div id="caixa-busca">
+        <span id="lupa" aria-hidden="true">🔍</span>
+        <input type="text" id="campo-busca" placeholder="Digite a palavra..." autocomplete="off">
+        <button id="botao-buscar" aria-label="Buscar">→</button>
+      </div>
+    </section>
+
+    <section id="resultado-cartao" hidden>
+      <p id="resultado-rotulo"></p>
       <p id="resultado"></p>
+      <p id="resultado-info"></p>
+      <img id="faixa" src="imagens/faixa-grafismos.webp" alt="Grafismos Potiguara: malha da saramanta, folhas de jurema e caminhos dos ventos">
     </section>
 
     <section id="categorias">
       <h2>Categorias</h2>
       <div id="lista-categorias"></div>
+      <div id="palavras-categoria"></div>
     </section>
   </main>
 
   <footer>
-    <p>Feito para a comunidade Potiguara</p>
+    <p id="rodape">Feito para a comunidade Potiguara</p>
   </footer>
 
   <script src="script.js"></script>
